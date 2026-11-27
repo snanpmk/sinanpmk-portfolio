@@ -131,7 +131,7 @@ export function ProjectsSection() {
                               </button>
                             ) : (
                               <a href={project.link} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                                <button className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary text-black font-black uppercase tracking-widest text-[11px] transition-all flex items-center justify-center gap-2 rounded-xl group/btn shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                                <button className="w-full sm:w-auto px-10 py-4 bg-primary hover:bg-primary text-black font-black uppercase tracking-widest text-[11px] transition-all flex items-center justify-center gap-2 rounded-xl group/btn shadow-[0_0_20px_var(--primary-glow)]">
                                   View Project
                                   <FaExternalLinkAlt className="w-3 h-3 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
                                 </button>

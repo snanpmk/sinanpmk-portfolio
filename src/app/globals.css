@@ -7,7 +7,7 @@
   /* Off-white for less 'digital' feel */
   
   /* THEME CONFIGURATION - CHANGE THIS ONE ATTRIBUTE */
-  --primary: #4C7DFF;
+  --primary: #ECE8E1;
   
   /* DERIVED GLOWS & BLURS (Dependent on --primary) */
   --primary-glow: color-mix(in srgb, var(--primary), transparent 90%);
