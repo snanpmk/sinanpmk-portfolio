@@ -6,7 +6,7 @@ export const PORTFOLIO_DATA = {
         headline: "React & Next.js Engineer",
         tagline: "Frontend Engineer with 3 years designing and building large-scale healthcare and fintech applications in React, Next.js and TypeScript — with AI integrated into production workflows.",
         microProof: "Sole frontend engineer on MetroMind's Hospital Management and Clinical Decision Support platforms — with AI-assisted case taking in production.",
-        image: "/sinan.webp"
+        image: "/sinan-2026.webp"
     },
     about: {
         summary: [

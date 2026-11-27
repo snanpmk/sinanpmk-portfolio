@@ -5,17 +5,16 @@ import { PORTFOLIO_DATA } from "@/constants/data";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { fadeInLeft, scaleIn, staggerContainer, VIEWPORT } from "@/lib/motion";
 import {
   SiJavascript, SiTypescript, SiHtml5, SiCss,
   SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiRedux, SiReactquery, SiBootstrap, SiReactrouter, SiAxios,
   SiNodedotjs, SiExpress, SiMongodb, SiJsonwebtokens,
-  SiGit, SiGithub, SiGithubactions, SiDigitalocean, SiClaude, SiPostman, SiFirebase, SiRazorpay, SiTwilio
+  SiGit, SiGithub, SiGithubactions, SiDigitalocean, SiClaude, SiPostman, SiFirebase, SiRazorpay, SiTwilio,
+  SiGooglegemini, SiVercel,
 } from "react-icons/si";
 import { FaLaptopCode, FaCubes } from "react-icons/fa";
-import type { IconType } from "react-icons";
 import { TbApi, TbSitemap, TbShieldLock, TbBroadcast, TbGauge, TbMicrophone, TbSparkles } from "react-icons/tb";
-import { SiGooglegemini, SiVercel } from "react-icons/si";
+import type { IconType } from "react-icons";
 
 const skillIcons: Record<string, { icon: IconType; color: string }> = {
   // Languages
@@ -33,39 +32,39 @@ const skillIcons: Record<string, { icon: IconType; color: string }> = {
   "Redux Toolkit": { icon: SiRedux, color: "#764ABC" },
   "React Query": { icon: SiReactquery, color: "#FF4154" },
   "TanStack Query": { icon: SiReactquery, color: "#FF4154" },
-
-  // Engineering
-  "Frontend Architecture": { icon: TbSitemap, color: "#A891FF" },
-  "RBAC": { icon: TbShieldLock, color: "#A891FF" },
-  "Real-time UIs (SSE)": { icon: TbBroadcast, color: "#A891FF" },
-  "REST API Integration": { icon: TbApi, color: "#A891FF" },
-  "Performance Optimization": { icon: TbGauge, color: "#A891FF" },
-
-  // AI
-  "LLM Integration (Gemini)": { icon: SiGooglegemini, color: "#88F9C0" },
-  "Speech-to-Text (Sarvam AI)": { icon: TbMicrophone, color: "#88F9C0" },
-  "AI-assisted Development": { icon: TbSparkles, color: "#88F9C0" },
-  "CI/CD": { icon: SiGithubactions, color: "#2088FF" },
-  "Vercel": { icon: SiVercel, color: "#FFFFFF" },
   "Zustand": { icon: FaCubes, color: "#B4761C" },
   "Bootstrap": { icon: SiBootstrap, color: "#7952B3" },
   "React Router": { icon: SiReactrouter, color: "#CA4245" },
   "Axios": { icon: SiAxios, color: "#5A29E4" },
-  "Responsive Design": { icon: FaLaptopCode, color: "#6366f1" },
+  "Responsive Design": { icon: FaLaptopCode, color: "var(--primary-light)" },
+
+  // Engineering — no brand mark, so these follow the theme colour
+  "Frontend Architecture": { icon: TbSitemap, color: "var(--primary-light)" },
+  "RBAC": { icon: TbShieldLock, color: "var(--primary-light)" },
+  "Real-time UIs (SSE)": { icon: TbBroadcast, color: "var(--primary-light)" },
+  "REST API Integration": { icon: TbApi, color: "var(--primary-light)" },
+  "Performance Optimization": { icon: TbGauge, color: "var(--primary-light)" },
+
+  // AI
+  "LLM Integration (Gemini)": { icon: SiGooglegemini, color: "var(--primary)" },
+  "Speech-to-Text (Sarvam AI)": { icon: TbMicrophone, color: "var(--primary)" },
+  "AI-assisted Development": { icon: TbSparkles, color: "var(--primary)" },
+  "Claude Code": { icon: SiClaude, color: "#D97757" },
 
   // Backend
   "Node.js": { icon: SiNodedotjs, color: "#339933" },
   "Express.js": { icon: SiExpress, color: "#FFFFFF" },
   "MongoDB": { icon: SiMongodb, color: "#47A248" },
-  "RESTful APIs": { icon: TbApi, color: "#6366f1" },
+  "RESTful APIs": { icon: TbApi, color: "var(--primary-light)" },
   "JWT Authentication": { icon: SiJsonwebtokens, color: "#FFFFFF" },
 
   // Tools
   "Git": { icon: SiGit, color: "#F05032" },
   "GitHub": { icon: SiGithub, color: "#FFFFFF" },
   "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
+  "CI/CD": { icon: SiGithubactions, color: "#2088FF" },
   "DigitalOcean": { icon: SiDigitalocean, color: "#0080FF" },
-  "Claude Code": { icon: SiClaude, color: "#88F9C0" },
+  "Vercel": { icon: SiVercel, color: "#FFFFFF" },
   "Postman": { icon: SiPostman, color: "#FF6C37" },
   "Firebase": { icon: SiFirebase, color: "#FFCA28" },
   "Razorpay": { icon: SiRazorpay, color: "#008ECC" },
@@ -81,39 +80,37 @@ export function SkillsSection() {
         <SectionHeader title="Expertise." />
 
         <div className="space-y-24">
-          {categories.map(([category, skills], ci) => (
+          {categories.map(([category, skills], catIndex) => (
             <div key={category} className="space-y-8">
               <motion.div
-                variants={fadeInLeft}
-                initial="hidden"
-                whileInView="visible"
-                viewport={VIEWPORT}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: catIndex * 0.1 }}
                 className="flex items-center gap-6"
               >
-                <span className="font-mono text-xs text-indigo-soft/70">{String(ci + 1).padStart(2, "0")}</span>
-                <h3 className={`font-display text-xl md:text-2xl font-bold uppercase tracking-[0.12em] whitespace-nowrap ${category.startsWith("AI") ? "text-mint" : "text-white"}`}>
+                <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-[0.2em] whitespace-nowrap">
                   {category}
                 </h3>
-                <div className="h-px w-full bg-linear-to-r from-indigo/50 to-transparent" />
+                <div className="h-px w-full bg-linear-to-r from-primary/20 to-transparent" />
               </motion.div>
 
-              <motion.div
-                variants={staggerContainer(0.03)}
-                initial="hidden"
-                whileInView="visible"
-                viewport={VIEWPORT}
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
-              >
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {skills.map((skill: string, i: number) => {
-                  const data = skillIcons[skill] || { icon: null, color: "#A891FF" };
+                  const data = skillIcons[skill] || { icon: null, color: "var(--primary)" };
                   const Icon = data.icon;
 
                   return (
-                    <motion.div key={i} variants={scaleIn}>
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: (catIndex * skills.length + i) * 0.02 }}
+                    >
                       <GlassCard
                         variant="liquid"
-                        interactive
-                        className="group/skill p-6 h-full flex flex-col items-center justify-center gap-4 hover:border-indigo/60 hover:-translate-y-1 transition-all duration-500 isolate"
+                        className="group/skill p-6 h-full flex flex-col items-center justify-center gap-4 border-white/5 hover:border-white/20 transition-all duration-300 isolate"
                       >
                         <div
                           className="relative z-10 w-12 h-12 flex items-center justify-center transition-transform duration-500 group-hover/skill:scale-110"
@@ -139,7 +136,7 @@ export function SkillsSection() {
                     </motion.div>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
           ))}
         </div>

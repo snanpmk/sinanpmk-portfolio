@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { PORTFOLIO_DATA } from "@/constants/data";
 import { ToastContainer } from "@/components/ui/Toast";
-import { MotionProvider } from "@/components/ui/MotionProvider";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 import { MouseSpotlight } from "@/components/ui/MouseSpotlight";
 
@@ -18,18 +16,13 @@ const inter = Inter({
   preload: true,
 });
 
+// The hero's second headline line is set in italic serif; without this it
+// would fall back to whatever serif the visitor's OS happens to ship.
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument",
-  display: "swap",
-  preload: true,
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
   display: "swap",
   preload: true,
 });
@@ -41,13 +34,15 @@ const jetbrainsMono = JetBrains_Mono({
   preload: true,
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sinanpmk-portfolio.vercel.app";
+
 export const viewport: Viewport = {
-  themeColor: "#01010D",
+  themeColor: "#0a0a0a",
 };
 
 export const metadata: Metadata = {
   // Required for Next to emit absolute og:image / twitter:image URLs.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://sinanpmk.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: `${PORTFOLIO_DATA.hero.name} | ${PORTFOLIO_DATA.hero.title}`,
   description: PORTFOLIO_DATA.hero.tagline,
   openGraph: {
@@ -69,22 +64,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} dark scroll-smooth overflow-x-hidden`}
-    >
-      <body className="font-sans text-white antialiased selection:bg-mint selection:text-onyx relative overflow-x-hidden">
-        <MotionProvider>
-          <ScrollProgress />
-          <MouseSpotlight />
-          <AnimatedBackground />
-          <Navbar />
-          <ToastContainer />
-          {children}
-          <Footer />
-        </MotionProvider>
+    <html lang="en" className="dark scroll-smooth overflow-x-hidden" suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans text-white antialiased selection:bg-primary/30 selection:text-white relative overflow-x-hidden`}
+      >
+        <MouseSpotlight />
+        <AnimatedBackground />
+        <Navbar />
+        <ToastContainer />
+        {children}
+        <Footer />
 
-        {/* Basic JSON-LD for SEO */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -97,10 +87,8 @@ export default function RootLayout({
                 "@type": "PostalAddress",
                 addressLocality: PORTFOLIO_DATA.hero.location,
               },
-              description: PORTFOLIO_DATA.about.summary.join(" "),
-              sameAs: PORTFOLIO_DATA.socialLinks
-                .filter((s) => s.name !== "WhatsApp")
-                .map((s) => s.url),
+              description: PORTFOLIO_DATA.about.summary[0],
+              url: SITE_URL,
             }),
           }}
         />

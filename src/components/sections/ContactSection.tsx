@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { PORTFOLIO_DATA } from "@/constants/data";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Magnetic } from "@/components/ui/MagneticButton";
-import { fadeUp, fadeInLeft, fadeInRight, staggerContainer, VIEWPORT } from "@/lib/motion";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 import { showToast } from "@/components/ui/Toast";
 
@@ -62,9 +61,9 @@ export function ContactSection() {
       } else {
         throw new Error(data.error || 'Something went wrong');
       }
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to send message. Please try again.";
-      showToast('error', message);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "";
+      showToast('error', message || "Failed to send message. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -72,44 +71,43 @@ export function ContactSection() {
 
   return (
     <SectionContainer id="contact">
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.7 }}
+        className="max-w-7xl mx-auto"
+      >
         <SectionHeader title="Get in Touch." />
-
-        <motion.div
-          variants={staggerContainer(0.12)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-          className="flex flex-col md:flex-row gap-12 items-start"
-        >
-          <motion.div variants={fadeInLeft} className="flex-1">
-            <p className="text-neutral-400 leading-relaxed mb-8 max-w-md text-[length:var(--text-fluid-lead)]">
+        
+        <div className="flex flex-col md:flex-row gap-12 items-start">
+          <div className="flex-1">
+            <p className="text-neutral-400 leading-relaxed mb-8 max-w-md">
               Whether you have a question, a project in mind, or just want to say hi, I will try my best to get back to you!
             </p>
-            <motion.div variants={staggerContainer(0.08)} className="space-y-6 text-neutral-300 text-sm mt-8">
-              <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+            <div className="space-y-6 text-neutral-300 text-sm mt-8">
+              <p className="flex items-center gap-4">
+                <span className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-primary/80 group-hover:bg-primary/10 transition-colors">
                   <FaEnvelope className="text-base" />
                 </span>
                 <span className="text-base text-neutral-300">pmksinan@gmail.com</span>
-              </motion.p>
-              <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+              </p>
+              <p className="flex items-center gap-4">
+                <span className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-primary/80 group-hover:bg-primary/10 transition-colors">
                   <FaPhone className="text-base" />
                 </span>
-                <span className="text-base text-neutral-300">+91 7736689774</span>
-              </motion.p>
-              <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+                <span className="text-base text-neutral-300">+91 77366 89774</span>
+              </p>
+              <p className="flex items-center gap-4">
+                <span className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-primary/80 group-hover:bg-primary/10 transition-colors">
                   <FaMapMarkerAlt className="text-base" />
                 </span>
-                <span className="text-base text-neutral-300">Kozhikode, Kerala</span>
-              </motion.p>
-            </motion.div>
-          </motion.div>
-
-          <motion.div variants={fadeInRight} className="flex-1 w-full">
-          <GlassCard variant="liquid" interactive className="p-8 md:p-10 w-full">
+                <span className="text-base text-neutral-300">{PORTFOLIO_DATA.hero.location}</span>
+              </p>
+            </div>
+          </div>
+          
+          <GlassCard variant="liquid" className="flex-1 p-8 md:p-10 w-full backdrop-blur-3xl shadow-primary/5">
             <form className="flex flex-col gap-6 relative z-10" onSubmit={handleSubmit} noValidate>
               <div className="flex flex-col gap-2">
                 <label htmlFor="name" className="text-sm font-bold uppercase tracking-widest text-neutral-200">Name</label>
@@ -118,7 +116,7 @@ export function ContactSection() {
                   id="name" 
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all font-sans placeholder:text-neutral-600"
+                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white hover:bg-white/10 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-sans placeholder:text-neutral-500"
                   placeholder="Your Name"
                 />
               </div>
@@ -129,7 +127,7 @@ export function ContactSection() {
                   id="email" 
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all font-sans placeholder:text-neutral-600"
+                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white hover:bg-white/10 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-sans placeholder:text-neutral-500"
                   placeholder="yourname@gmail.com"
                 />
               </div>
@@ -140,26 +138,24 @@ export function ContactSection() {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all resize-none font-sans placeholder:text-neutral-600"
+                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white hover:bg-white/10 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none font-sans placeholder:text-neutral-500"
                   placeholder="What's on your mind?"
                 />
               </div>
 
-              <Magnetic strength={0.18} className="w-full">
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={loading}
-                  className="w-full rounded-full uppercase tracking-widest text-xs font-bold"
-                >
-                  {loading ? "Sending..." : "Send Message"}
-                </Button>
-              </Magnetic>
+              <Button 
+                type="submit" 
+                variant="primary"
+                size="lg" 
+                disabled={loading}
+                className="rounded-xl uppercase tracking-widest text-[11px] font-black shadow-[0_15px_30px_-5px_var(--primary-glow)] hover:shadow-[0_20px_40px_-5px_var(--primary-strong)] transition-all duration-500"
+              >
+                {loading ? "Sending..." : "Send Message"}
+              </Button>
             </form>
           </GlassCard>
-          </motion.div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </SectionContainer>
   );
 }
