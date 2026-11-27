@@ -5,13 +5,13 @@ export const PORTFOLIO_DATA = {
         location: "Kozhikode, Kerala",
         headline: "React & Next.js Engineer",
         tagline: "Frontend Engineer with 3 years designing and building large-scale healthcare and fintech applications in React, Next.js and TypeScript — with AI integrated into production workflows.",
-        microProof: "Sole frontend engineer on MetroMind's Hospital Management and Clinical Decision Support platforms — with AI-assisted case taking in production.",
+        microProof: "Building MetroMind's Hospital Management and Clinical Decision Support platforms — with AI-assisted case taking in production.",
         image: "/sinan-2026.webp"
     },
     about: {
         summary: [
             "I’m a frontend engineer based in Kozhikode, Kerala, with 3 years of designing and building large-scale web applications in healthcare and fintech. I work across frontend system design and codebase architecture, taking features from requirements gathering to release on complex, domain-heavy products.",
-            "Today I’m the sole frontend engineer at Utharam Health Tech, where I set up MetroMind’s Hospital Management and Clinical Decision Support platforms from scratch. Before that, I built data-heavy dashboards and compliance workflows for Dinero, an enterprise fintech platform at Finnest Technologies.",
+            "Today I build MetroMind’s Hospital Management and Clinical Decision Support platforms at Utharam Health Tech, where I set both up from scratch. Before that, I built data-heavy dashboards and compliance workflows for Dinero, an enterprise fintech platform at Finnest Technologies.",
             "AI runs through both how I build and what I ship: I integrate AI features into production workflows — speech-to-text case taking with Sarvam AI, LLM-drafted medical notes with Gemini — and use AI-assisted development with Claude Code daily, reviewing every output for correctness and security."
         ],
         principles: [
@@ -31,7 +31,7 @@ export const PORTFOLIO_DATA = {
             duration: "May 2026 – Present",
             location: "Kochi",
             description: [
-                "Sole frontend engineer for MetroMind’s Hospital Management System and Clinical Decision Support platform; set up both codebases from scratch with a modular, role-based architecture.",
+                "Built the frontend for MetroMind’s Hospital Management System and Clinical Decision Support platform; set up both codebases from scratch with a modular, role-based architecture.",
                 "Delivered the frontend for the hospital’s core departments — front desk, communication, psychology, psychiatry, inpatient and outpatient care, nursing stations and pharmacy — moving daily hospital operations off paper.",
                 "Built the psychiatrist’s consultation workspace for diagnosis, prescriptions and treatment planning, bringing assessments and reports into one view for faster treatment decisions.",
                 "Shipped AI-assisted case taking: Sarvam AI transcribes psychologist–patient sessions and the transcript auto-fills assessment forms, cutting manual data entry.",

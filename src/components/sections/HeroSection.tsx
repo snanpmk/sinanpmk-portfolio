@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
-  const { name, title, location, microProof, image } = PORTFOLIO_DATA.hero;
+  const { name, title, location, image } = PORTFOLIO_DATA.hero;
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -254,17 +254,6 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            {/* microProof sidebar — only on xl screens where there's room */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
-              className="hidden xl:block absolute -right-36 top-1/2 -rotate-90 origin-center"
-            >
-              <span className="text-[10px] uppercase font-mono tracking-[0.5em] text-white/20 whitespace-nowrap">
-                {microProof}
-              </span>
-            </motion.div>
           </div>
 
         </div>
