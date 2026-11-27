@@ -1,37 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Palette
- *   Onyx Black      #01010D  — the canvas
- *   Electric Indigo #6331FB  — mood: light, surfaces, structure
- *   Tropical Mint   #88F9C0  — personality: used sparingly, for the things that should feel alive
+ * Palette — pine ink, parchment, aged brass.
+ *   Pine Ink    #0B1310  — the canvas: black with a green cast, not a tinted grey
+ *   Parchment   #E9E5DA  — carries nearly all of the type
+ *   Moss        #35564A  — structure: hairlines, panels, the skills band, ambient light
+ *   Aged Brass  #D99A3F  — personality; small, rare, and never a glow
+ *
+ * Light here behaves like a lamp in a dark room: low, warm at the edges, and it
+ * never floods the page. Nothing in this palette is neon.
  */
 :root {
-  --background: #01010D;
-  --foreground: #F4F3FF;
+  --background: #0B1310;
+  --foreground: #E9E5DA;
 
-  --onyx: #01010D;
-  --surface: #07061C;
+  --ink: #0B1310;
+  --surface: #111C17;
 
-  --indigo: #6331FB;
-  --indigo-rgb: 99 49 251;
-  /* Lifted indigo for text — raw #6331FB is too dark to read on onyx. */
-  --indigo-soft: #A891FF;
+  --moss: #35564A;
+  --moss-rgb: 53 86 74;
+  /* Lifted warm neutral for accent text — moss itself is far too dark to read. */
+  --sand: #D8C49C;
 
-  --mint: #88F9C0;
-  --mint-rgb: 136 249 192;
+  --amber: #D99A3F;
+  --amber-rgb: 217 154 63;
 
   /* `primary` = personality colour. Existing components use it for accents. */
-  --primary: var(--mint);
-  --primary-rgb: var(--mint-rgb);
-  --primary-glow: rgb(var(--mint-rgb) / 0.22);
-  --accent: #d4d4d8;
+  --primary: var(--amber);
+  --primary-rgb: var(--amber-rgb);
+  --primary-glow: rgb(var(--amber-rgb) / 0.14);
+  --accent: #D8D3C6;
 
-  /* Ambient light is indigo — it sets the mood, mint never floods. */
-  --glow-cursor: rgb(var(--indigo-rgb) / 0.16);
-  --glow-card: rgb(var(--indigo-rgb) / 0.30);
+  /* Ambient light is moss, kept low. Brass never floods. */
+  --glow-cursor: rgb(var(--moss-rgb) / 0.18);
+  --glow-card: rgb(var(--moss-rgb) / 0.40);
 
-  --accent-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgb(var(--indigo-rgb) / 0.22), transparent 70%);
+  --accent-glow: radial-gradient(ellipse 90% 45% at 50% -10%, rgb(var(--moss-rgb) / 0.30), transparent 72%);
 }
 
 @theme inline {
@@ -44,15 +48,15 @@
   --font-mono: var(--font-jetbrains);
   --font-serif: var(--font-instrument);
 
-  --color-glass: rgb(99 49 251 / 0.04);
-  --color-glass-border: rgb(99 49 251 / 0.18);
+  --color-glass: rgb(53 86 74 / 0.10);
+  --color-glass-border: rgb(53 86 74 / 0.55);
 
   --color-primary: var(--primary);
   --color-primary-glow: var(--primary-glow);
-  --color-mint: var(--mint);
-  --color-indigo: var(--indigo);
-  --color-indigo-soft: var(--indigo-soft);
-  --color-onyx: var(--onyx);
+  --color-amber: var(--amber);
+  --color-moss: var(--moss);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
   --color-surface: var(--surface);
 
   /* Fluid type scale — smooth across viewports instead of stepping at breakpoints. */
@@ -72,14 +76,14 @@ body {
 }
 
 ::selection {
-  background: var(--mint);
-  color: var(--onyx);
+  background: var(--amber);
+  color: var(--ink);
 }
 
 /* Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--indigo-rgb) / 0.6) transparent;
+  scrollbar-color: rgb(var(--moss-rgb) / 0.6) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -92,14 +96,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--indigo-rgb) / 0.5);
+  background: rgb(var(--moss-rgb) / 0.5);
   border-radius: 9999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--indigo-rgb) / 0.85);
+  background: rgb(var(--moss-rgb) / 0.85);
   background-clip: content-box;
 }
 
@@ -119,7 +123,7 @@ body {
 
   .glass-panel {
     background: var(--surface);
-    border: 1px solid rgb(var(--indigo-rgb) / 0.25);
+    border: 1px solid rgb(var(--moss-rgb) / 0.25);
   }
 
   /*
@@ -133,10 +137,10 @@ body {
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(140deg,
-        rgb(var(--indigo-rgb) / 0.7) 0%,
-        rgb(var(--indigo-rgb) / 0.12) 35%,
+        rgb(var(--moss-rgb) / 0.85) 0%,
+        rgb(var(--moss-rgb) / 0.18) 35%,
         transparent 60%,
-        rgb(var(--mint-rgb) / 0.35) 100%);
+        rgb(var(--amber-rgb) / 0.22) 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -149,13 +153,13 @@ body {
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(to right, #ffffff, var(--indigo-soft));
+    background-image: linear-gradient(to right, #F2EFE6, var(--sand));
   }
 
-  /* Hollow display numerals — indigo outline, no fill. */
+  /* Hollow display numerals — moss outline, no fill. */
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--indigo-rgb) / 0.55);
+    -webkit-text-stroke: 1px rgb(var(--moss-rgb) / 0.55);
   }
 
   .font-display {
@@ -222,8 +226,8 @@ body {
   }
 
   .profile-frame:hover {
-    border-color: var(--indigo);
-    box-shadow: 0 0 40px rgb(var(--indigo-rgb) / 0.3);
+    border-color: var(--moss);
+    box-shadow: 0 0 40px rgb(var(--moss-rgb) / 0.3);
   }
 
   @keyframes pulse-subtle {

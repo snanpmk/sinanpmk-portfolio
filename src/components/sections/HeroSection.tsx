@@ -47,18 +47,18 @@ export function HeroSection() {
         >
           {/* Status line */}
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-8 md:mb-10">
-            <span className="w-8 h-px bg-indigo" />
-            <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.25em] text-indigo-soft/80">
+            <span className="w-8 h-px bg-moss" />
+            <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.25em] text-sand/80">
               {title} — {location}
             </span>
           </motion.div>
 
           {/* Headline */}
-          <h1 className="editorial-heading text-[length:var(--text-fluid-display)] text-white mb-12 md:mb-16">
+          <h1 className="editorial-heading text-[length:var(--text-fluid-display)] text-foreground mb-12 md:mb-16">
             <RevealText inheritVariants>Crafting scalable</RevealText>
             <RevealText inheritVariants>
               React{" "}
-              <span className="font-serif italic font-normal tracking-[-0.02em] text-mint relative inline-block pr-2">
+              <span className="font-serif italic font-normal tracking-[-0.02em] text-amber relative inline-block pr-2">
                 applications.
                 <motion.svg
                   width="100%" height="15" viewBox="0 0 300 20" fill="none" preserveAspectRatio="none"
@@ -69,7 +69,7 @@ export function HeroSection() {
                 >
                   <motion.path
                     d="M5 15C50 5 250 5 295 15"
-                    stroke="var(--indigo)"
+                    stroke="var(--moss)"
                     strokeWidth="4"
                     strokeLinecap="round"
                   />
@@ -81,12 +81,12 @@ export function HeroSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
             {/* Intro + actions */}
             <div className="lg:col-span-6 space-y-8">
-              <motion.p variants={fadeUp} className="text-[length:var(--text-fluid-lead)] text-neutral-300 leading-relaxed max-w-xl">
-                I&apos;m <span className="text-white font-medium">Sinan PMK</span>, a{" "}
-                <span className="text-white font-medium">frontend engineer</span> with{" "}
-                <span className="text-white font-medium">3 years</span> designing large-scale
+              <motion.p variants={fadeUp} className="text-[length:var(--text-fluid-lead)] text-stone-300 leading-relaxed max-w-xl">
+                I&apos;m <span className="text-foreground font-medium">Sinan PMK</span>, a{" "}
+                <span className="text-foreground font-medium">frontend engineer</span> with{" "}
+                <span className="text-foreground font-medium">3 years</span> designing large-scale
                 healthcare and fintech systems in React and Next.js — and integrating{" "}
-                <span className="text-mint">AI</span> into the products I ship and the way I build them.
+                <span className="text-amber">AI</span> into the products I ship and the way I build them.
               </motion.p>
 
               <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
@@ -109,7 +109,7 @@ export function HeroSection() {
                     className="rounded-full uppercase tracking-widest text-xs font-bold gap-2"
                     onClick={() => window.open("/resume.pdf", "_blank")}
                   >
-                    <FaDownload className="w-3.5 h-3.5 text-indigo-soft" />
+                    <FaDownload className="w-3.5 h-3.5 text-sand" />
                     Resume
                   </Button>
                 </Magnetic>
@@ -124,7 +124,7 @@ export function HeroSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={social.name}
-                          className="flex p-3 rounded-full border border-indigo/30 text-neutral-300 hover:text-mint hover:border-mint/40 hover:bg-mint/5 transition-colors duration-300"
+                          className="flex p-3 rounded-full border border-moss/30 text-stone-300 hover:text-amber hover:border-amber/40 hover:bg-amber/5 transition-colors duration-300"
                         >
                           <Icon size={17} />
                         </a>
@@ -135,7 +135,7 @@ export function HeroSection() {
               </motion.div>
             </div>
 
-            {/* Proof tiles — indigo carries the weight, mint marks what's live */}
+            {/* Proof tiles — moss carries the weight, amber marks what's live */}
             <motion.div
               style={{ y: yTiles }}
               variants={staggerContainer(0.1, 0.5)}
@@ -143,38 +143,38 @@ export function HeroSection() {
             >
               <motion.div
                 variants={fadeUp}
-                className="relative overflow-hidden rounded-3xl bg-indigo p-6 md:p-7 min-h-[150px] flex flex-col justify-between"
+                className="relative overflow-hidden rounded-3xl bg-moss p-6 md:p-7 min-h-[150px] flex flex-col justify-between"
               >
                 <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/10 blur-2xl" />
-                <span className="font-display text-5xl md:text-6xl font-bold tracking-tighter text-white leading-none">
-                  3<span className="text-mint text-2xl md:text-3xl align-top ml-1">yrs</span>
+                <span className="font-display text-5xl md:text-6xl font-bold tracking-tighter text-foreground leading-none">
+                  3<span className="text-amber text-2xl md:text-3xl align-top ml-1">yrs</span>
                 </span>
-                <span className="text-xs md:text-sm font-medium text-white/80 leading-snug">
+                <span className="text-xs md:text-sm font-medium text-foreground/80 leading-snug">
                   building large-scale React &amp; Next.js systems
                 </span>
               </motion.div>
 
               <motion.div
                 variants={fadeUp}
-                className="rounded-3xl border border-indigo/30 bg-surface p-6 md:p-7 min-h-[150px] flex flex-col justify-between"
+                className="rounded-3xl border border-moss/30 bg-surface p-6 md:p-7 min-h-[150px] flex flex-col justify-between"
               >
-                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-indigo-soft">Focus</span>
-                <div className="font-display text-lg md:text-xl font-semibold text-white leading-tight">
-                  Healthcare<br />Fintech<br /><span className="text-mint">AI features</span>
+                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-sand">Focus</span>
+                <div className="font-display text-lg md:text-xl font-semibold text-foreground leading-tight">
+                  Healthcare<br />Fintech<br /><span className="text-amber">AI features</span>
                 </div>
               </motion.div>
 
               <motion.div
                 variants={fadeUp}
-                className="col-span-2 rounded-3xl border border-mint/20 bg-linear-to-r from-mint/[0.07] to-transparent p-6 md:p-7 flex items-start gap-4"
+                className="col-span-2 rounded-3xl border border-amber/20 bg-linear-to-r from-amber/[0.07] to-transparent p-6 md:p-7 flex items-start gap-4"
               >
                 <span className="mt-1.5 relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-mint animate-ping-soft" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-amber animate-ping-soft" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber" />
                 </span>
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-mint mb-2">Now building</p>
-                  <p className="text-sm md:text-base text-neutral-200 leading-relaxed">{microProof}</p>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-amber mb-2">Now building</p>
+                  <p className="text-sm md:text-base text-stone-200 leading-relaxed">{microProof}</p>
                 </div>
               </motion.div>
             </motion.div>
@@ -182,7 +182,7 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Skills strip — a tilted indigo band */}
+      {/* Skills strip — a tilted moss band */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -190,16 +190,16 @@ export function HeroSection() {
         className="relative mt-20 md:mt-24 mb-10 -mx-4 -rotate-2 select-none-deco"
         aria-hidden
       >
-        <div className="bg-indigo py-4 md:py-5 overflow-hidden shadow-[0_0_60px_rgba(99,49,251,0.45)]">
+        <div className="bg-moss py-4 md:py-5 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
           <div className="flex w-max animate-marquee">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
                 {MARQUEE.map((item) => (
                   <span key={`${copy}-${item}`} className="flex items-center">
-                    <span className="font-display text-xl md:text-3xl font-semibold uppercase tracking-tight text-white whitespace-nowrap px-6 md:px-8">
+                    <span className="font-display text-xl md:text-3xl font-semibold uppercase tracking-tight text-foreground whitespace-nowrap px-6 md:px-8">
                       {item}
                     </span>
-                    <span className="text-mint text-lg md:text-2xl">✦</span>
+                    <span className="text-amber text-lg md:text-2xl">✦</span>
                   </span>
                 ))}
               </div>

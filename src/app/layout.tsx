@@ -42,7 +42,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#01010D",
+  themeColor: "#0B1310",
 };
 
 export const metadata: Metadata = {
@@ -73,7 +73,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} dark scroll-smooth overflow-x-hidden`}
     >
-      <body className="font-sans text-white antialiased selection:bg-mint selection:text-onyx relative overflow-x-hidden">
+      <body className="font-sans text-foreground antialiased selection:bg-amber selection:text-ink relative overflow-x-hidden">
         <MotionProvider>
           <ScrollProgress />
           <MouseSpotlight />

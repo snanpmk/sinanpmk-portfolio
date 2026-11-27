@@ -40,7 +40,7 @@ const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
         "glass": variant === "default",
         "glass-panel": variant === "panel",
         "bg-white/5 border border-white/10": variant === "subtle",
-        "bg-surface border border-indigo/25 hover:border-indigo/60 overflow-hidden group/liquid": isLiquid,
+        "bg-surface border border-moss/25 hover:border-moss/60 overflow-hidden group/liquid": isLiquid,
       },
       className
     );
@@ -50,10 +50,10 @@ const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
     const inner = (
       <>
         {isLiquid && (
-          /* Mint hairline along the top edge — the one personality accent, shown on hover. */
+          /* Amber hairline along the top edge — the one personality accent, shown on hover. */
           <div
             aria-hidden
-            className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-mint/70 to-transparent opacity-0 group-hover/liquid:opacity-100 transition-opacity duration-500 pointer-events-none"
+            className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-amber/70 to-transparent opacity-0 group-hover/liquid:opacity-100 transition-opacity duration-500 pointer-events-none"
           />
         )}
 

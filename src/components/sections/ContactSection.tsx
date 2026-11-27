@@ -83,27 +83,27 @@ export function ContactSection() {
           className="flex flex-col md:flex-row gap-12 items-start"
         >
           <motion.div variants={fadeInLeft} className="flex-1">
-            <p className="text-neutral-400 leading-relaxed mb-8 max-w-md text-[length:var(--text-fluid-lead)]">
+            <p className="text-stone-400 leading-relaxed mb-8 max-w-md text-[length:var(--text-fluid-lead)]">
               Whether you have a question, a project in mind, or just want to say hi, I will try my best to get back to you!
             </p>
-            <motion.div variants={staggerContainer(0.08)} className="space-y-6 text-neutral-300 text-sm mt-8">
+            <motion.div variants={staggerContainer(0.08)} className="space-y-6 text-stone-300 text-sm mt-8">
               <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+                <span className="w-10 h-10 rounded-full bg-moss/10 flex items-center justify-center border border-moss/30 text-sand group-hover/row:bg-amber/10 group-hover/row:border-amber/40 group-hover/row:text-amber transition-colors duration-300">
                   <FaEnvelope className="text-base" />
                 </span>
-                <span className="text-base text-neutral-300">pmksinan@gmail.com</span>
+                <span className="text-base text-stone-300">pmksinan@gmail.com</span>
               </motion.p>
               <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+                <span className="w-10 h-10 rounded-full bg-moss/10 flex items-center justify-center border border-moss/30 text-sand group-hover/row:bg-amber/10 group-hover/row:border-amber/40 group-hover/row:text-amber transition-colors duration-300">
                   <FaPhone className="text-base" />
                 </span>
-                <span className="text-base text-neutral-300">+91 7736689774</span>
+                <span className="text-base text-stone-300">+91 7736689774</span>
               </motion.p>
               <motion.p variants={fadeUp} className="flex items-center gap-4 group/row">
-                <span className="w-10 h-10 rounded-full bg-indigo/10 flex items-center justify-center border border-indigo/30 text-indigo-soft group-hover/row:bg-mint/10 group-hover/row:border-mint/40 group-hover/row:text-mint transition-colors duration-300">
+                <span className="w-10 h-10 rounded-full bg-moss/10 flex items-center justify-center border border-moss/30 text-sand group-hover/row:bg-amber/10 group-hover/row:border-amber/40 group-hover/row:text-amber transition-colors duration-300">
                   <FaMapMarkerAlt className="text-base" />
                 </span>
-                <span className="text-base text-neutral-300">Kozhikode, Kerala</span>
+                <span className="text-base text-stone-300">Kozhikode, Kerala</span>
               </motion.p>
             </motion.div>
           </motion.div>
@@ -112,35 +112,35 @@ export function ContactSection() {
           <GlassCard variant="liquid" interactive className="p-8 md:p-10 w-full">
             <form className="flex flex-col gap-6 relative z-10" onSubmit={handleSubmit} noValidate>
               <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-sm font-bold uppercase tracking-widest text-neutral-200">Name</label>
+                <label htmlFor="name" className="text-sm font-bold uppercase tracking-widest text-stone-200">Name</label>
                 <input 
                   type="text" 
                   id="name" 
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all font-sans placeholder:text-neutral-600"
+                  className="bg-ink/60 border border-moss/25 rounded-xl px-4 py-4 text-foreground hover:border-moss/50 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/40 transition-all font-sans placeholder:text-stone-600"
                   placeholder="Your Name"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-bold uppercase tracking-widest text-neutral-200">Email</label>
+                <label htmlFor="email" className="text-sm font-bold uppercase tracking-widest text-stone-200">Email</label>
                 <input 
                   type="email" 
                   id="email" 
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all font-sans placeholder:text-neutral-600"
+                  className="bg-ink/60 border border-moss/25 rounded-xl px-4 py-4 text-foreground hover:border-moss/50 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/40 transition-all font-sans placeholder:text-stone-600"
                   placeholder="yourname@gmail.com"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-bold uppercase tracking-widest text-neutral-200">Message</label>
+                <label htmlFor="message" className="text-sm font-bold uppercase tracking-widest text-stone-200">Message</label>
                 <textarea 
                   id="message" 
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="bg-onyx/60 border border-indigo/25 rounded-xl px-4 py-4 text-white hover:border-indigo/50 focus:border-indigo focus:outline-none focus:ring-2 focus:ring-indigo/40 transition-all resize-none font-sans placeholder:text-neutral-600"
+                  className="bg-ink/60 border border-moss/25 rounded-xl px-4 py-4 text-foreground hover:border-moss/50 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/40 transition-all resize-none font-sans placeholder:text-stone-600"
                   placeholder="What's on your mind?"
                 />
               </div>

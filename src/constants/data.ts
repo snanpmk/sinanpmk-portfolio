@@ -175,9 +175,9 @@ export const PORTFOLIO_DATA = {
             name: "GitHub",
             url: "https://github.com/snanpmk",
             icon: "FaGithub",
-            color: "text-white",
+            color: "text-foreground",
             borderColor: "border-white/30",
-            hoverText: "hover:text-white",
+            hoverText: "hover:text-foreground",
             hoverBg: "hover:bg-white/10",
             hoverBorder: "hover:border-white/20"
         },

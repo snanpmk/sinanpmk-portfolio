@@ -55,7 +55,7 @@ export function Navbar() {
       <div
         className={cn(
           "flex items-center gap-9 rounded-full px-8 py-3 border transition-all duration-700",
-          scrolled ? "border-indigo/30 bg-onyx/70 shadow-[0_10px_40px_-10px_rgba(99,49,251,0.5)]" : "border-transparent"
+          scrolled ? "border-moss/30 bg-ink/70 shadow-[0_10px_40px_-14px_rgba(0,0,0,0.7)]" : "border-transparent"
         )}
       >
         {navItems.map((item) => {
@@ -67,7 +67,7 @@ export function Navbar() {
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "relative text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-500",
-                isActive ? "text-white" : "text-neutral-500 hover:text-neutral-300"
+                isActive ? "text-foreground" : "text-stone-500 hover:text-stone-300"
               )}
               onClick={(e) => {
                 e.preventDefault();
@@ -83,7 +83,7 @@ export function Navbar() {
               {isActive && (
                 <motion.span
                   layoutId="navDot"
-                  className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-mint shadow-[0_0_8px_var(--mint)]"
+                  className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-amber"
                   transition={{ type: "spring", stiffness: 400, damping: 34 }}
                 />
               )}

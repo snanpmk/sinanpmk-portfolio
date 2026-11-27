@@ -35,16 +35,16 @@ const skillIcons: Record<string, { icon: IconType; color: string }> = {
   "TanStack Query": { icon: SiReactquery, color: "#FF4154" },
 
   // Engineering
-  "Frontend Architecture": { icon: TbSitemap, color: "#A891FF" },
-  "RBAC": { icon: TbShieldLock, color: "#A891FF" },
-  "Real-time UIs (SSE)": { icon: TbBroadcast, color: "#A891FF" },
-  "REST API Integration": { icon: TbApi, color: "#A891FF" },
-  "Performance Optimization": { icon: TbGauge, color: "#A891FF" },
+  "Frontend Architecture": { icon: TbSitemap, color: "#D8C49C" },
+  "RBAC": { icon: TbShieldLock, color: "#D8C49C" },
+  "Real-time UIs (SSE)": { icon: TbBroadcast, color: "#D8C49C" },
+  "REST API Integration": { icon: TbApi, color: "#D8C49C" },
+  "Performance Optimization": { icon: TbGauge, color: "#D8C49C" },
 
   // AI
-  "LLM Integration (Gemini)": { icon: SiGooglegemini, color: "#88F9C0" },
-  "Speech-to-Text (Sarvam AI)": { icon: TbMicrophone, color: "#88F9C0" },
-  "AI-assisted Development": { icon: TbSparkles, color: "#88F9C0" },
+  "LLM Integration (Gemini)": { icon: SiGooglegemini, color: "#D99A3F" },
+  "Speech-to-Text (Sarvam AI)": { icon: TbMicrophone, color: "#D99A3F" },
+  "AI-assisted Development": { icon: TbSparkles, color: "#D99A3F" },
   "CI/CD": { icon: SiGithubactions, color: "#2088FF" },
   "Vercel": { icon: SiVercel, color: "#FFFFFF" },
   "Zustand": { icon: FaCubes, color: "#B4761C" },
@@ -65,7 +65,7 @@ const skillIcons: Record<string, { icon: IconType; color: string }> = {
   "GitHub": { icon: SiGithub, color: "#FFFFFF" },
   "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
   "DigitalOcean": { icon: SiDigitalocean, color: "#0080FF" },
-  "Claude Code": { icon: SiClaude, color: "#88F9C0" },
+  "Claude Code": { icon: SiClaude, color: "#D99A3F" },
   "Postman": { icon: SiPostman, color: "#FF6C37" },
   "Firebase": { icon: SiFirebase, color: "#FFCA28" },
   "Razorpay": { icon: SiRazorpay, color: "#008ECC" },
@@ -90,11 +90,11 @@ export function SkillsSection() {
                 viewport={VIEWPORT}
                 className="flex items-center gap-6"
               >
-                <span className="font-mono text-xs text-indigo-soft/70">{String(ci + 1).padStart(2, "0")}</span>
-                <h3 className={`font-display text-xl md:text-2xl font-bold uppercase tracking-[0.12em] whitespace-nowrap ${category.startsWith("AI") ? "text-mint" : "text-white"}`}>
+                <span className="font-mono text-xs text-sand/70">{String(ci + 1).padStart(2, "0")}</span>
+                <h3 className={`font-display text-xl md:text-2xl font-bold uppercase tracking-[0.12em] whitespace-nowrap ${category.startsWith("AI") ? "text-amber" : "text-foreground"}`}>
                   {category}
                 </h3>
-                <div className="h-px w-full bg-linear-to-r from-indigo/50 to-transparent" />
+                <div className="h-px w-full bg-linear-to-r from-moss/50 to-transparent" />
               </motion.div>
 
               <motion.div
@@ -105,7 +105,7 @@ export function SkillsSection() {
                 className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
               >
                 {skills.map((skill: string, i: number) => {
-                  const data = skillIcons[skill] || { icon: null, color: "#A891FF" };
+                  const data = skillIcons[skill] || { icon: null, color: "#D8C49C" };
                   const Icon = data.icon;
 
                   return (
@@ -113,20 +113,20 @@ export function SkillsSection() {
                       <GlassCard
                         variant="liquid"
                         interactive
-                        className="group/skill p-6 h-full flex flex-col items-center justify-center gap-4 hover:border-indigo/60 hover:-translate-y-1 transition-all duration-500 isolate"
+                        className="group/skill p-6 h-full flex flex-col items-center justify-center gap-4 hover:border-moss/60 hover:-translate-y-1 transition-all duration-500 isolate"
                       >
                         <div
                           className="relative z-10 w-12 h-12 flex items-center justify-center transition-transform duration-500 group-hover/skill:scale-110"
                           style={{ color: data.color }}
                         >
                           {Icon ? (
-                            <Icon className="w-8 h-8 md:w-10 md:h-10 filter drop-shadow-[0_0_8px_currentColor]" />
+                            <Icon className="w-8 h-8 md:w-10 md:h-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.55)]" />
                           ) : (
                             <span className="text-2xl font-black">{skill[0]}</span>
                           )}
                         </div>
 
-                        <p className="relative z-10 text-[10px] md:text-xs font-black uppercase tracking-widest text-neutral-400 group-hover/skill:text-white transition-colors text-center leading-tight">
+                        <p className="relative z-10 text-[10px] md:text-xs font-black uppercase tracking-widest text-stone-400 group-hover/skill:text-foreground transition-colors text-center leading-tight">
                           {skill}
                         </p>
 
